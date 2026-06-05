@@ -1,0 +1,324 @@
+import { useState } from "react";
+
+const NAV_LINKS = ["Home", "Dashboard", "About", "Contact"];
+
+const FEATURES = [
+  { icon: "🌿", title: "Crop Disease Detection", desc: "Snap a photo of a leaf and our vision model identifies 120+ diseases in under 2 seconds." },
+  { icon: "💊", title: "AI Treatment Recommendations", desc: "Get tailored organic and chemical treatment plans with dosage, timing, and cost." },
+  { icon: "⛈️", title: "Weather Risk Alerts", desc: "Hyperlocal forecasts warn you about frost, drought, and storms 7 days in advance." },
+  { icon: "📈", title: "Crop Profit Prediction", desc: "Forecast yield and revenue per hectare based on soil, weather, and market signals." },
+  { icon: "🤖", title: "AI Farming Assistant", desc: "Chat 24/7 with Vera, an agronomist-grade AI trained on millions of data points." },
+  { icon: "📊", title: "Farm Analytics Dashboard", desc: "One screen for every field — health, alerts, finances, and predictive insights." },
+];
+
+const STEPS = [
+  { num: "01", title: "Upload crop image", desc: "Take a photo of the affected leaf, fruit, or stem from your phone or drone." },
+  { num: "02", title: "AI analyzes disease", desc: "Our vision model identifies pathogens with 98.7% accuracy in under 2 seconds." },
+  { num: "03", title: "Receive recommendations", desc: "Get a step-by-step treatment plan tailored to your crop, region, and budget." },
+  { num: "04", title: "Monitor farm performance", desc: "Track recovery, yield projections, and ROI live from your dashboard." },
+];
+
+const STATS = [
+  { val: "−42%", label: "Reduction in crop loss", sub: "Average across pilot farms in 3 countries." },
+  { val: "+27%", label: "Increase in farmer income", sub: "Year-over-year for connected smallholders." },
+  { val: "1.8s", label: "Disease detection time", sub: "From photo upload to actionable plan." },
+];
+
+const INVESTOR_CARDS = [
+  { icon: "🌍", title: "$12.9T global market", desc: "Agriculture is the world's largest industry — and the least digitized." },
+  { icon: "👨‍🌾", title: "600M smallholder farmers", desc: "Underserved by legacy agritech. Our mobile-first product reaches them at scale." },
+  { icon: "💰", title: "ARR-ready SaaS model", desc: "Tiered subscriptions, cooperative deals, and government contracts." },
+  { icon: "⚡", title: "Built to scale", desc: "Edge AI runs on $80 phones — every new farm strengthens our dataset." },
+];
+
+const G = "#16a34a";
+const GL = "#15803d";
+const GT = "#f0fdf4"; // very light green tint bg
+const G2 = "#dcfce7"; // light green section bg
+const TEXT = "#111827";
+const TEXT2 = "#374151";
+const TEXT3 = "#6b7280";
+
+function ScanDemo() {
+  const [scanning, setScanning] = useState(false);
+  const [result, setResult] = useState(null);
+
+  const handleScan = () => {
+    setScanning(true);
+    setResult(null);
+    setTimeout(() => {
+      setScanning(false);
+      setResult({
+        disease: "Early Blight (Alternaria solani)",
+        confidence: "97.3%",
+        severity: "Moderate",
+        treatment: "Apply copper-based fungicide (2g/L). Remove affected leaves. Improve air circulation.",
+      });
+    }, 1800);
+  };
+
+  return (
+    <div style={{ background: "#fff", border: "1.5px solid #bbf7d0", borderRadius: 16, padding: 28, maxWidth: 480, margin: "0 auto", boxShadow: "0 4px 24px #16a34a18" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 18 }}>
+        <span style={{ background: "#dcfce7", borderRadius: 8, padding: "4px 10px", color: G, fontSize: 13, fontWeight: 600 }}>AgriVision Scanner</span>
+        <span style={{ color: TEXT3, fontSize: 12 }}>Tomato leaf · Field #3</span>
+      </div>
+      {!result && !scanning && (
+        <div style={{ textAlign: "center", padding: "32px 0", color: TEXT3, fontSize: 14 }}>
+          Click "Scan Leaf" to begin diagnosis.
+        </div>
+      )}
+      {scanning && (
+        <div style={{ textAlign: "center", padding: "24px 0" }}>
+          <div style={{ fontSize: 40, marginBottom: 12, animation: "spin 1s linear infinite", display: "inline-block" }}>🔍</div>
+          <div style={{ color: G, fontSize: 14, fontWeight: 600 }}>Analyzing leaf tissue…</div>
+          <div style={{ height: 4, background: "#dcfce7", borderRadius: 2, marginTop: 16, overflow: "hidden" }}>
+            <div style={{ height: "100%", background: `linear-gradient(90deg,${G},#4ade80)`, width: "70%", borderRadius: 2, animation: "progress 1.8s ease" }} />
+          </div>
+        </div>
+      )}
+      {result && (
+        <div style={{ fontSize: 14 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10 }}>
+            <span style={{ color: "#dc2626", fontWeight: 700 }}>⚠ {result.disease}</span>
+            <span style={{ color: G, fontWeight: 600 }}>{result.confidence}</span>
+          </div>
+          <div style={{ color: "#d97706", marginBottom: 8, fontWeight: 500 }}>Severity: {result.severity}</div>
+          <div style={{ background: "#f0fdf4", border: "1px solid #bbf7d0", borderRadius: 8, padding: "10px 14px", color: TEXT2 }}>
+            <div style={{ fontWeight: 600, marginBottom: 4, color: G }}>Treatment Plan:</div>
+            {result.treatment}
+          </div>
+        </div>
+      )}
+      <button
+        onClick={handleScan}
+        disabled={scanning}
+        style={{
+          marginTop: 20, width: "100%", padding: "12px 0", borderRadius: 8,
+          background: scanning ? "#dcfce7" : `linear-gradient(135deg,${G},${GL})`,
+          color: scanning ? G : "#fff", fontWeight: 700, fontSize: 15, border: "none", cursor: scanning ? "not-allowed" : "pointer",
+          transition: "all 0.2s",
+        }}
+      >
+        {scanning ? "Scanning…" : "🌿 Scan Leaf"}
+      </button>
+      <style>{`@keyframes spin{to{transform:rotate(360deg)}}@keyframes progress{from{width:0}to{width:70%}}`}</style>
+    </div>
+  );
+}
+
+export default function AgriVisionAI() {
+  return (
+    <div style={{ background: "#fff", color: TEXT, fontFamily: "'Segoe UI', system-ui, sans-serif", minHeight: "100vh", overflowX: "hidden" }}>
+
+      {/* NAV */}
+      <nav style={{ position: "sticky", top: 0, zIndex: 100, background: "#ffffffee", backdropFilter: "blur(12px)", borderBottom: "1px solid #bbf7d0", padding: "0 24px" }}>
+        <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", height: 64 }}>
+          <div style={{ fontWeight: 800, fontSize: 20, color: G, letterSpacing: "-0.5px" }}>🌱 AgriVision AI</div>
+          <div style={{ display: "flex", gap: 28, alignItems: "center" }}>
+            {NAV_LINKS.map(l => (
+              <a key={l} href="#" style={{ color: TEXT2, fontSize: 14, textDecoration: "none", fontWeight: 500 }}
+                onMouseOver={e => e.target.style.color = G}
+                onMouseOut={e => e.target.style.color = TEXT2}>{l}</a>
+            ))}
+            <a href="#" style={{ color: TEXT2, fontSize: 14, textDecoration: "none", fontWeight: 500 }}>Sign in</a>
+            <button style={{ background: G, color: "#fff", border: "none", borderRadius: 8, padding: "8px 18px", fontWeight: 600, fontSize: 14, cursor: "pointer" }}>Try Demo</button>
+          </div>
+        </div>
+      </nav>
+
+      {/* HERO */}
+      <section style={{ position: "relative", padding: "100px 24px 80px", textAlign: "center", background: "linear-gradient(180deg,#f0fdf4 0%,#fff 100%)", overflow: "hidden" }}>
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 60% 50% at 50% 0%, #bbf7d055 0%, transparent 70%)", pointerEvents: "none" }} />
+
+        <div style={{ display: "inline-block", background: "#dcfce7", border: "1px solid #86efac", borderRadius: 20, padding: "6px 16px", fontSize: 13, color: GL, marginBottom: 28, fontWeight: 600 }}>
+          Now in private beta · 2,400+ farms on the waitlist
+        </div>
+
+        <h1 style={{ fontSize: "clamp(2.2rem,5vw,3.6rem)", fontWeight: 900, lineHeight: 1.1, marginBottom: 24, maxWidth: 750, margin: "0 auto 24px", letterSpacing: "-1px", color: TEXT }}>
+          AI-Powered Farming<br />
+          <span style={{ background: `linear-gradient(135deg, ${G}, #4ade80)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>for a Smarter Future</span>
+        </h1>
+
+        <p style={{ fontSize: 18, color: TEXT2, maxWidth: 640, margin: "0 auto 40px", lineHeight: 1.7 }}>
+          Detect crop disease from a single photo, get weather risk alerts before the storm hits, forecast profit per hectare, and chat with an AI farming assistant trained on millions of agronomic data points.
+        </p>
+
+        <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", marginBottom: 48 }}>
+          <button style={{ background: `linear-gradient(135deg,${G},${GL})`, color: "#fff", border: "none", borderRadius: 10, padding: "14px 32px", fontWeight: 700, fontSize: 16, cursor: "pointer", boxShadow: "0 4px 16px #16a34a33" }}>Try Demo</button>
+          <button style={{ background: "#fff", color: G, border: `1.5px solid ${G}`, borderRadius: 10, padding: "14px 32px", fontWeight: 600, fontSize: 16, cursor: "pointer" }}>View Features</button>
+        </div>
+
+        <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
+          {["98.7% disease accuracy", "+27% avg yield uplift"].map(tag => (
+            <span key={tag} style={{ background: "#dcfce7", border: "1px solid #86efac", borderRadius: 8, padding: "6px 14px", color: GL, fontSize: 13, fontWeight: 600 }}>{tag}</span>
+          ))}
+        </div>
+
+        {/* Farm stat card */}
+        <div style={{ maxWidth: 500, margin: "48px auto 0", background: "#fff", border: "1.5px solid #bbf7d0", borderRadius: 16, overflow: "hidden", boxShadow: "0 8px 32px #16a34a18" }}>
+          <div style={{ background: `linear-gradient(135deg,${G},#22c55e)`, padding: "20px 28px", display: "flex", justifyContent: "space-between", color: "#fff" }}>
+            <div>
+              <div style={{ fontWeight: 600, opacity: 0.85, fontSize: 13 }}>Crop Health</div>
+              <div style={{ fontSize: 36, fontWeight: 900, lineHeight: 1 }}>94<span style={{ fontSize: 16, opacity: 0.75 }}>/100</span></div>
+            </div>
+            <div style={{ textAlign: "right" }}>
+              <div style={{ fontWeight: 600, opacity: 0.85, fontSize: 13 }}>Yield Forecast</div>
+              <div style={{ fontSize: 36, fontWeight: 900, lineHeight: 1 }}>4.8 <span style={{ fontSize: 14, opacity: 0.75 }}>t/ha</span></div>
+              <div style={{ fontSize: 13, fontWeight: 700, background: "#ffffff33", borderRadius: 6, padding: "2px 8px", display: "inline-block", marginTop: 4 }}>+18%</div>
+            </div>
+          </div>
+          <div style={{ background: "#f0fdf4", height: 140, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 72 }}>🌾</div>
+        </div>
+      </section>
+
+      {/* FEATURES */}
+      <section id="features" style={{ padding: "80px 24px", maxWidth: 1100, margin: "0 auto" }}>
+        <div style={{ textAlign: "center", marginBottom: 56 }}>
+          <div style={{ color: G, fontWeight: 600, fontSize: 13, letterSpacing: 2, textTransform: "uppercase", marginBottom: 12 }}>Features</div>
+          <h2 style={{ fontSize: "clamp(1.8rem,4vw,2.6rem)", fontWeight: 800, color: TEXT }}>Everything a modern farm needs,<br />in one platform.</h2>
+          <p style={{ color: TEXT2, marginTop: 14, fontSize: 16 }}>Built with farmers, agronomists, and ML researchers. Designed to be useful from day one.</p>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 20 }}>
+          {FEATURES.map(f => (
+            <div key={f.title}
+              style={{ background: "#fff", border: "1.5px solid #dcfce7", borderRadius: 14, padding: "28px 24px", transition: "box-shadow 0.2s, border-color 0.2s", cursor: "default" }}
+              onMouseOver={e => { e.currentTarget.style.borderColor = "#86efac"; e.currentTarget.style.boxShadow = "0 4px 20px #16a34a14"; }}
+              onMouseOut={e => { e.currentTarget.style.borderColor = "#dcfce7"; e.currentTarget.style.boxShadow = "none"; }}>
+              <div style={{ fontSize: 32, marginBottom: 14 }}>{f.icon}</div>
+              <h3 style={{ fontWeight: 700, fontSize: 17, marginBottom: 10, color: TEXT }}>{f.title}</h3>
+              <p style={{ color: TEXT2, fontSize: 14, lineHeight: 1.6 }}>{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section style={{ padding: "80px 24px", background: "#f0fdf4" }}>
+        <div style={{ maxWidth: 900, margin: "0 auto" }}>
+          <div style={{ textAlign: "center", marginBottom: 56 }}>
+            <div style={{ color: G, fontWeight: 600, fontSize: 13, letterSpacing: 2, textTransform: "uppercase", marginBottom: 12 }}>How it works</div>
+            <h2 style={{ fontSize: "clamp(1.8rem,4vw,2.4rem)", fontWeight: 800, color: TEXT }}>From photo to plan in 4 steps</h2>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 28 }}>
+            {STEPS.map(s => (
+              <div key={s.num} style={{ textAlign: "center", padding: "0 10px" }}>
+                <div style={{ width: 54, height: 54, borderRadius: "50%", background: "#dcfce7", border: `2px solid ${G}`, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px", fontSize: 15, fontWeight: 800, color: G }}>{s.num}</div>
+                <h3 style={{ fontWeight: 700, fontSize: 15, marginBottom: 8, color: TEXT }}>{s.title}</h3>
+                <p style={{ color: TEXT2, fontSize: 13, lineHeight: 1.6 }}>{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* DEMO */}
+      <section style={{ padding: "80px 24px", background: "#fff" }}>
+        <div style={{ maxWidth: 860, margin: "0 auto" }}>
+          <div style={{ textAlign: "center", marginBottom: 48 }}>
+            <div style={{ color: G, fontWeight: 600, fontSize: 13, letterSpacing: 2, textTransform: "uppercase", marginBottom: 12 }}>Live demo</div>
+            <h2 style={{ fontSize: "clamp(1.8rem,4vw,2.4rem)", fontWeight: 800, marginBottom: 16, color: TEXT }}>See disease detection in action</h2>
+            <p style={{ color: TEXT2, fontSize: 15 }}>Try our interactive mockup. Click "Scan Leaf" to see how AgriVision AI identifies crop disease and suggests treatment in seconds.</p>
+          </div>
+          <div style={{ display: "flex", gap: 48, flexWrap: "wrap", justifyContent: "center", alignItems: "flex-start" }}>
+            <div style={{ flex: "0 0 auto", maxWidth: 280 }}>
+              {["Identifies 120+ diseases across 40+ crops", "Works offline on entry-level Android phones", "Multi-language: English, Hindi, Swahili, Portuguese"].map(b => (
+                <div key={b} style={{ display: "flex", gap: 10, alignItems: "flex-start", marginBottom: 14 }}>
+                  <span style={{ color: G, fontWeight: 700, fontSize: 16, marginTop: 1 }}>✓</span>
+                  <span style={{ color: TEXT2, fontSize: 14 }}>{b}</span>
+                </div>
+              ))}
+            </div>
+            <div style={{ flex: "1 1 320px", minWidth: 280 }}><ScanDemo /></div>
+          </div>
+        </div>
+      </section>
+
+      {/* IMPACT STATS */}
+      <section style={{ padding: "80px 24px", background: "#f0fdf4" }}>
+        <div style={{ maxWidth: 900, margin: "0 auto" }}>
+          <div style={{ textAlign: "center", marginBottom: 56 }}>
+            <div style={{ color: G, fontWeight: 600, fontSize: 13, letterSpacing: 2, textTransform: "uppercase", marginBottom: 12 }}>Impact</div>
+            <h2 style={{ fontSize: "clamp(1.8rem,4vw,2.4rem)", fontWeight: 800, color: TEXT }}>Real results, on real farms.</h2>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 24 }}>
+            {STATS.map(s => (
+              <div key={s.val} style={{ textAlign: "center", background: "#fff", border: "1.5px solid #bbf7d0", borderRadius: 14, padding: "32px 20px", boxShadow: "0 2px 12px #16a34a0d" }}>
+                <div style={{ fontSize: "clamp(2.4rem,5vw,3.2rem)", fontWeight: 900, color: G, lineHeight: 1 }}>{s.val}</div>
+                <div style={{ fontWeight: 700, fontSize: 16, margin: "10px 0 8px", color: TEXT }}>{s.label}</div>
+                <div style={{ color: TEXT3, fontSize: 13 }}>{s.sub}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* INVESTORS */}
+      <section style={{ padding: "80px 24px", background: "#fff" }}>
+        <div style={{ maxWidth: 1000, margin: "0 auto" }}>
+          <div style={{ textAlign: "center", marginBottom: 48 }}>
+            <div style={{ color: G, fontWeight: 600, fontSize: 13, letterSpacing: 2, textTransform: "uppercase", marginBottom: 12 }}>For investors</div>
+            <h2 style={{ fontSize: "clamp(1.8rem,4vw,2.4rem)", fontWeight: 800, marginBottom: 20, color: TEXT }}>A category-defining opportunity in agritech.</h2>
+            <p style={{ color: TEXT2, fontSize: 15, maxWidth: 600, margin: "0 auto 32px" }}>
+              We're building the operating system for the next generation of farms — combining computer vision, climate data, and conversational AI in a product farmers actually use.
+            </p>
+            <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
+              <button style={{ background: G, color: "#fff", border: "none", borderRadius: 8, padding: "12px 24px", fontWeight: 600, cursor: "pointer" }}>Request pitch deck</button>
+              <button style={{ background: "#fff", color: G, border: `1.5px solid ${G}`, borderRadius: 8, padding: "12px 24px", fontWeight: 600, cursor: "pointer" }}>Our story</button>
+            </div>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 20 }}>
+            {INVESTOR_CARDS.map(c => (
+              <div key={c.title}
+                style={{ background: "#fff", border: "1.5px solid #dcfce7", borderRadius: 14, padding: "24px 20px", transition: "box-shadow 0.2s" }}
+                onMouseOver={e => e.currentTarget.style.boxShadow = "0 4px 18px #16a34a14"}
+                onMouseOut={e => e.currentTarget.style.boxShadow = "none"}>
+                <div style={{ fontSize: 28, marginBottom: 12 }}>{c.icon}</div>
+                <h3 style={{ fontWeight: 700, fontSize: 16, marginBottom: 8, color: TEXT }}>{c.title}</h3>
+                <p style={{ color: TEXT2, fontSize: 13, lineHeight: 1.6 }}>{c.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section style={{ padding: "80px 24px", textAlign: "center", background: `linear-gradient(135deg,${G},#22c55e)` }}>
+        <h2 style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", fontWeight: 900, marginBottom: 16, color: "#fff" }}>Ready to grow more with AI?</h2>
+        <p style={{ color: "#dcfce7", fontSize: 16, marginBottom: 36 }}>Join 2,400+ farms already using AgriVision AI to protect yields and unlock profit.</p>
+        <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
+          <button style={{ background: "#fff", color: G, border: "none", borderRadius: 10, padding: "14px 32px", fontWeight: 700, fontSize: 16, cursor: "pointer" }}>Try Demo</button>
+          <button style={{ background: "transparent", color: "#fff", border: "2px solid #ffffff88", borderRadius: 10, padding: "14px 32px", fontWeight: 600, fontSize: 16, cursor: "pointer" }}>Talk to sales</button>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer style={{ background: "#f0fdf4", borderTop: "1px solid #bbf7d0", padding: "48px 24px 32px" }}>
+        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr", gap: 40, marginBottom: 40 }}>
+            <div>
+              <div style={{ fontWeight: 800, fontSize: 18, color: G, marginBottom: 12 }}>🌱 AgriVision AI</div>
+              <p style={{ color: TEXT2, fontSize: 14, lineHeight: 1.6, maxWidth: 280 }}>AI-powered tools that help farmers grow more, lose less, and farm smarter every season.</p>
+            </div>
+            <div>
+              <div style={{ fontWeight: 700, fontSize: 14, color: TEXT, marginBottom: 14 }}>Product</div>
+              {["Features", "Dashboard", "Live Demo"].map(l => (
+                <div key={l}><a href="#" style={{ color: TEXT2, fontSize: 14, textDecoration: "none", display: "block", marginBottom: 8 }}>{l}</a></div>
+              ))}
+            </div>
+            <div>
+              <div style={{ fontWeight: 700, fontSize: 14, color: TEXT, marginBottom: 14 }}>Company</div>
+              {["About", "Investors", "Contact"].map(l => (
+                <div key={l}><a href="#" style={{ color: TEXT2, fontSize: 14, textDecoration: "none", display: "block", marginBottom: 8 }}>{l}</a></div>
+              ))}
+            </div>
+          </div>
+          <div style={{ borderTop: "1px solid #bbf7d0", paddingTop: 20, display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
+            <span style={{ color: TEXT3, fontSize: 13 }}>© 2026 AgriVision AI. All rights reserved.</span>
+            <span style={{ color: TEXT3, fontSize: 13 }}>Cultivating the future of farming.</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
